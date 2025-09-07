@@ -1,0 +1,74 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- makes it mobile friendly -->
+  <title>Taco Bell Trivia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-image: url(https://tse2.mm.bing.net/th/id/OIP.k9oiiRZjhJn6wA2WOJ1HEQHaEK?pid=Api&P=0&h=180);
+    }
+
+    h1 {
+      font-size: 1.5rem; /* scales nicely on phones */
+      margin: 20px;
+      padding: 0 10px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 15px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      background-color: #e63946;
+      color: white;
+      cursor: pointer;
+      width: 80%;          /* buttons stretch on small screens */
+      max-width: 300px;    /* but don’t get too huge */
+    }
+
+    button:disabled {
+      background-color: #aaa;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="text">Press a button to start</h1>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+
+  <script>
+    const texts = [
+      "Is Taco Bell better than McDonald's?",
+      "Are nacho fries your favorite menu item?",
+      "Is Baja Blast the best soda ever?",
+      "Will you go to hoco with me since it would be a baja blast to go with you?"
+    ];
+
+    let index = 0;
+
+    function nextQuestion() {
+      if (index < texts.length - 1) {
+        index++;
+        document.getElementById("text").textContent = texts[index];
+      } else {
+        document.getElementById("yesBtn").disabled = true;
+        document.getElementById("noBtn").disabled = true;
+      }
+    }
+
+    document.getElementById("yesBtn").addEventListener("click", nextQuestion);
+    document.getElementById("noBtn").addEventListener("click", nextQuestion);
+  </script>
+</body>
+</html>
